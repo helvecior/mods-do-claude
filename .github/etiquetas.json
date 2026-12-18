@@ -7,5 +7,6 @@
   { "name": "accessibility", "color": "f143ab", "description": "Acessibilidade: leitura, contraste, fontes e teclado" },
   { "name": "duplicate", "color": "cfd3d7", "description": "Repete outra Issue (a original fica citada)" },
   { "name": "wontfix", "color": "ffffff", "description": "Ideia descartada: não vai ser feita" },
-  { "name": "projeto", "color": "d4c5f9", "description": "Fora do produto: regras, documentos, GitHub Actions e releases" }
+  { "name": "projeto", "color": "d4c5f9", "description": "Fora do produto: regras, documentos, GitHub Actions e releases" },
+  { "name": "mod: painel", "color": "D97757", "description": "Mod painel: lembretes e progresso ao lado do chat", "paths": ["mods/painel/**"] }
 ]

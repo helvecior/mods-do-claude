@@ -14,3 +14,9 @@ projeto:
       - any-glob-to-any-file:
           - CLAUDE.md
           - .github/**
+
+# Mods: uma etiqueta por mod.
+'mod: painel':
+  - changed-files:
+      - any-glob-to-any-file:
+          - mods/painel/**

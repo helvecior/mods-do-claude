@@ -1,0 +1,81 @@
+# Release automática: quando o arquivo VERSION muda no main, cria a tag vX.Y.Z e a release,
+# marcada como a mais nova (Latest). Se a release já existe, não faz nada.
+# O título e o resumo vêm da linha "**Release vX.Y.Z** · título · resumo" de docs/novidades-por-versao.md.
+# Para anexar um arquivo à release (por exemplo, o jogo ou o programa daquela versão),
+# escreva o caminho dele em ANEXO, abaixo. Vazio = sem anexo.
+name: Release da versão nova
+
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: releases
+  cancel-in-progress: false
+
+env:
+  ANEXO: ""
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Criar a release da versão
+        run: |
+          versao=$(tr -d '[:space:]' < VERSION)
+          if ! [[ "$versao" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+            echo "::error::O arquivo VERSION não tem uma versão como 1.2 ou 1.2.3: '$versao'."
+            exit 1
+          fi
+          tag="v$versao"
+          echo "Versão no main: $versao"
+
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "A release $tag já existe. Nada a fazer."
+            exit 0
+          fi
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "::error::A tag $tag já existe sem release. Confira antes de criar a release à mão."
+            exit 1
+          fi
+
+          linha=$(grep -m 1 -F "**Release $tag** · " docs/novidades-por-versao.md || true)
+          if [ -n "$linha" ]; then
+            resto=${linha#*"**Release $tag** · "}
+            titulo=${resto%% · *}
+            resumo=${resto#* · }
+          else
+            echo "::warning::Não achei a linha **Release $tag** em docs/novidades-por-versao.md. A release sai com um texto curto."
+            titulo="Versão $versao"
+            resumo="Novidades da versão $versao."
+          fi
+
+          novidades="https://github.com/$GITHUB_REPOSITORY/blob/main/docs/novidades-por-versao.md"
+          printf '%s\n\nDetalhes em [Novidades por versão](%s).\n' "$resumo" "$novidades" > notas.md
+
+          arquivos=()
+          if [ -n "$ANEXO" ]; then
+            nome=$(basename "$ANEXO")
+            if [[ "$nome" == *.* ]]; then destino="/tmp/${nome%.*}-$tag.${nome##*.}"; else destino="/tmp/$nome-$tag"; fi
+            cp "$ANEXO" "$destino"
+            arquivos+=("$destino")
+          fi
+
+          gh release create "$tag" "${arquivos[@]}" \
+            --target "$GITHUB_SHA" \
+            --title "$tag · $titulo" \
+            --notes-file notas.md \
+            --latest
+          echo "Criada: $tag"

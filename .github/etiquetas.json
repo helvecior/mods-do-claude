@@ -1,0 +1,11 @@
+[
+  { "name": "bug", "color": "d73a4a", "description": "Algo não funciona como deveria" },
+  { "name": "enhancement", "color": "a2eeef", "description": "Ideia ou novidade" },
+  { "name": "documentation", "color": "17084d", "description": "Documentação e regras do projeto" },
+  { "name": "device-test", "color": "1D76DB", "description": "Precisa de teste em aparelho de verdade (celular ou computador)" },
+  { "name": "waiting-for-owner", "color": "FBCA04", "description": "Depende de uma decisão ou ação do dono do projeto" },
+  { "name": "accessibility", "color": "f143ab", "description": "Acessibilidade: leitura, contraste, fontes e teclado" },
+  { "name": "duplicate", "color": "cfd3d7", "description": "Repete outra Issue (a original fica citada)" },
+  { "name": "wontfix", "color": "ffffff", "description": "Ideia descartada: não vai ser feita" },
+  { "name": "projeto", "color": "d4c5f9", "description": "Fora do produto: regras, documentos, GitHub Actions e releases" }
+]

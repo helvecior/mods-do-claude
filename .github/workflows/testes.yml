@@ -1,0 +1,53 @@
+# Testes automáticos: a cada envio de código (push) para qualquer branch, roda cada arquivo
+# de tests/*.js num computador do GitHub. O resultado aparece no commit e no pull request.
+# Um teste falha quando o processo termina com erro. Cada linha que começa com FALHA vira um
+# aviso no resumo. Se o teste usa o Playwright (navegador automático), ele é instalado antes.
+name: Testes automáticos
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  listar:
+    runs-on: ubuntu-latest
+    outputs:
+      arquivos: ${{ steps.lista.outputs.arquivos }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: lista
+        run: echo "arquivos=$(ls tests/*.js 2>/dev/null | xargs -r -n 1 basename | jq -R -s -c 'split("\n") | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
+
+  teste:
+    needs: listar
+    if: ${{ needs.listar.outputs.arquivos != '[]' }}
+    name: ${{ matrix.arquivo }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        arquivo: ${{ fromJSON(needs.listar.outputs.arquivos) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Instalar o Playwright, se o teste usar
+        run: |
+          if grep -q "playwright" "tests/${{ matrix.arquivo }}"; then
+            npm install --no-save --no-package-lock playwright
+            npx playwright install --with-deps chromium
+          else
+            echo "Este teste não usa o Playwright."
+          fi
+      - name: Rodar tests/${{ matrix.arquivo }}
+        run: |
+          set +e
+          node tests/${{ matrix.arquivo }} | tee saida.txt
+          status=${PIPESTATUS[0]}
+          grep '^FALHA' saida.txt | head -n 10 | sed 's/^FALHA */::error title=${{ matrix.arquivo }}::/'
+          exit $status

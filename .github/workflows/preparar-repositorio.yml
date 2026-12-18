@@ -1,0 +1,46 @@
+# Preparar repositório: rode uma vez, pelo botão "Run workflow" na aba Actions, logo depois
+# de criar um repositório a partir deste modelo. O GitHub não copia as etiquetas do modelo,
+# por isso este workflow cria (ou atualiza) as etiquetas listadas em .github/etiquetas.json.
+# Rodar de novo é seguro: ele só acerta cor e descrição das que já existem.
+name: Preparar repositório
+
+on:
+  workflow_dispatch:
+    inputs:
+      apagar_padrao:
+        description: "Apagar as etiquetas padrão do GitHub que não estão na lista (good first issue, help wanted, invalid, question)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  etiquetas:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Criar ou atualizar as etiquetas
+        run: |
+          jq -c '.[]' .github/etiquetas.json | while read -r etiqueta; do
+            nome=$(jq -r '.name' <<< "$etiqueta")
+            cor=$(jq -r '.color' <<< "$etiqueta")
+            descricao=$(jq -r '.description' <<< "$etiqueta")
+            gh label create "$nome" --color "$cor" --description "$descricao" --force
+            echo "Etiqueta pronta: $nome"
+          done
+
+      - name: Apagar as etiquetas padrão que não estão na lista
+        if: ${{ inputs.apagar_padrao }}
+        run: |
+          for nome in "good first issue" "help wanted" "invalid" "question"; do
+            if jq -e --arg n "$nome" 'any(.[]; .name == $n)' .github/etiquetas.json > /dev/null; then
+              continue
+            fi
+            gh label delete "$nome" --yes 2>/dev/null && echo "Apagada: $nome" || echo "Não existia: $nome"
+          done

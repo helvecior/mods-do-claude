@@ -1,0 +1,16 @@
+# Etiqueta da área em cada pull request, pelos arquivos que ele mudou.
+# Usada pelo workflow .github/workflows/etiquetas.yml (actions/labeler).
+# Cada área do projeto ganha uma entrada aqui e uma etiqueta em .github/etiquetas.json
+# (o teste tests/etiquetas.js confere). Exemplo de área:
+#
+# 'area: interface':
+#   - changed-files:
+#       - any-glob-to-any-file: docs/areas/interface.md
+
+# Fora do produto: regras, modelos, workflows e documentos de processo.
+# docs/novidades-por-versao.md fica de fora, porque todo pull request de versão mexe nele.
+projeto:
+  - changed-files:
+      - any-glob-to-any-file:
+          - CLAUDE.md
+          - .github/**

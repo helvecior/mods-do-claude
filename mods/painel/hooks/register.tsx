@@ -381,17 +381,20 @@ export const register: Register = on => {
     return r
   }).catch(($, e, next) => next(e))
 
-  // Botão pequeno acima do prompt, só enquanto o painel está fechado.
+  // Botãozinho no canto direito, logo acima da caixa de mensagem: abre e
+  // fecha a lista com um toque. A API de mods não põe botões na barra do topo
+  // da janela; este é o lugar do lado direito mais perto que ela permite.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
-    if (e.props.hasSurvey || (await read($, visivel))) return next(e)
+    if (e.props.hasSurvey) return next(e)
     const { Box, Button, Text } = $.ui.resolve(e)
+    const aberto = await read($, visivel)
     const n = abertasDe(await read($, dados)).length
 
     return (
-      <Box flexDirection="row" gap={1}>
-        <Button key="abrir-painel" plain onPress={() => void abrir($)}>
-          <Text color="claude">▸ Painel</Text>
-          <Text dimColor>{n === 0 ? '' : ` · ${n} ${n === 1 ? 'pendência' : 'pendências'}`}</Text>
+      <Box flexDirection="row" flexGrow={1} justifyContent="flex-end">
+        <Button key="alternar-painel" plain onPress={() => void alternar($)}>
+          <Text color="claude">{aberto ? '✕' : '☰'}</Text>
+          <Text dimColor>{aberto ? ' Ocultar lista' : n === 0 ? ' Lista' : ` Lista · ${n}`}</Text>
         </Button>
       </Box>
     )

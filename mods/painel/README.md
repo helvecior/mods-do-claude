@@ -26,9 +26,9 @@ As cores vêm do tema em uso no Claude (claro, escuro ou um tema instalado). O d
 ## Como abrir e fechar
 
 - **`/painel`**: abre ou fecha o painel.
-- **Botão pequeno acima da caixa de mensagem**: com o painel fechado, aparece a linha **▸ Painel · n pendências**. Um toque abre.
+- **Botãozinho no canto direito**, logo acima da caixa de mensagem: **☰ Lista · n** com o painel fechado, **✕ Ocultar lista** com ele aberto. Um toque abre ou fecha. A API de mods não deixa pôr botões na barra do topo da janela; este é o lugar do lado direito mais perto que ela permite.
 - **Fechar**: o **X** do próprio painel, o botão **Fechar painel** no fim dele, ou `/painel`. Fechado, o painel some e o chat ocupa toda a largura.
-- O painel volta na próxima sessão como ficou: aberto ou fechado. Aberto sozinho, no início da sessão, ele só aparece se a janela for larga; numa janela estreita fica a linha **▸ Painel** acima da caixa de mensagem, e um toque nela (ou `/painel`) abre o painel em qualquer largura.
+- O painel volta na próxima sessão como ficou: aberto ou fechado. Aberto sozinho, no início da sessão, ele só aparece se a janela for larga; numa janela estreita, um toque em **☰ Lista** (ou `/painel`) abre o painel em qualquer largura.
 - No Claude Desktop o painel abre como **widget**. Arraste o widget para a **coluna da direita** da aba Code (a barra da sessão, onde ficam Ambiente, Projetos, Instruções e Memória): lá ele mostra as quatro listas inteiras. No canto do chat, o widget mostra só o número de pendências e as três primeiras. Quem move o widget é a pessoa: a API de mods não deixa a mod escolher onde ele fica. Expandido, o painel fica à direita do chat.
 
 Atalho de teclado: a API de mods não deixa criar um atalho próprio na aba Code do Claude Desktop. Use `/painel` ou o botão.
@@ -57,7 +57,7 @@ O arquivo guarda os feitos automáticos das últimas 10 sessões; os mais antigo
 ## O que ocupa
 
 - Um **painel** (pane) ao lado do chat, de id `painel`.
-- Uma **linha acima da caixa de mensagem**, só enquanto o painel está fechado.
+- Um **botão no canto direito, acima da caixa de mensagem** (uma linha da faixa acima do prompt).
 - Os comandos **`/painel`** e **`/pendencia`**.
 - Nada na barra de status.
 - Duas chaves no armazenamento do Claude (`painel.abertas` e `painel.visivel`): quais listas estão abertas e se o painel fica aberto.
@@ -72,7 +72,7 @@ Hooks rodam no computador de quem instala. Os deste mod **não rodam nenhum coma
 | `tool.call` | Depois que uma ferramenta termina sem erro, anota em "Feitos na sessão": o arquivo de `Edit`, `Write` e `NotebookEdit`; o commit de um `git commit` (com a primeira linha da mensagem); e comandos importantes de `Bash` e `PowerShell`: `git push`, `merge`, `rebase`, `tag`, branch novo, `gh pr/issue/release`, `npm/pnpm/yarn/bun test/install/ci/run/build`, `pytest`, `cargo build/test`, `go test`, `dotnet build/test`, `node tests/...` e `claude plugin ...`. Não muda nem bloqueia a ferramenta. |
 | `ui.close` | Lembra que o painel foi fechado pelo X. |
 | `command.run` | Responde a `/painel` e `/pendencia`. |
-| `ui.render` | Desenha o painel e a linha acima da caixa de mensagem. |
+| `ui.render` | Desenha o painel e o botão acima da caixa de mensagem. |
 
 Acesso a arquivos: lê e grava só `<pasta do projeto>/.claude/painel.json`.
 

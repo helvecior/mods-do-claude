@@ -8,9 +8,9 @@ Primeira versão.
 - Cartões com caixa de marcar feito, link em pílula (Issue e PR do GitHub com número), "Escrito por você" e remover com segundo toque.
 - Feitos automáticos por sessão: arquivos editados, commits e comandos importantes.
 - Concluídos com mais de 3 dias vão para o Histórico.
-- `/painel` abre e fecha; botão pequeno acima da caixa de mensagem quando fechado.
+- `/painel` abre e fecha.
 - `/pendencia <texto> [link]` adiciona pendência pelo chat.
 - Lista guardada em `.claude/painel.json`, na pasta de cada projeto.
 - Cores do tema em uso no Claude.
 - No Claude Desktop, abre como widget; arrastado para a coluna da direita da aba Code, mostra as listas inteiras.
-- O botão ▸ Painel continua visível enquanto o painel não aparece, e `/painel` abre em janela estreita.
+- Botãozinho no canto direito, acima da caixa de mensagem, que abre e fecha a lista (☰ Lista / ✕ Ocultar lista). `/painel` abre em janela estreita.

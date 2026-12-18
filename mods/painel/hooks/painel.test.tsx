@@ -158,3 +158,17 @@ test('na coluna da direita o widget mostra as listas; no canto, o resumo', async
   expect((await noCanto.find({ type: 'Text', text: /1 pendência/ }))?.text).toBe('1 pendência')
   await noCanto.unmount()
 })
+
+test('o botãozinho acima da caixa de mensagem abre e fecha a lista', async ($, on) => {
+  const { abertos, clock } = montar(on)
+  await $.session.start({ cwd: '/projeto', surface: 'desktop', isInteractive: true })
+  await clock.settle()
+  const BANDA = { plugin: 'painel', component: 'AbovePrompt', requestId: 'banda', props: { hasSurvey: false } } as const
+  const ui = await $.ui.mount({ ...BANDA, surface: 'desktop' } as never)
+  expect(abertos.has('painel')).toBe(true)
+  await ui.press({ key: 'alternar-painel' })
+  expect(abertos.has('painel')).toBe(false)
+  await ui.press({ key: 'alternar-painel' })
+  expect(abertos.has('painel')).toBe(true)
+  await ui.unmount()
+})

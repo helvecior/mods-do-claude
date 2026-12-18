@@ -4,6 +4,12 @@ Repositório-modelo (*template repository*): um molde para começar projetos nov
 
 As regras de organização ficam na skill `organizacao-github`, da conta do Claude. Este modelo traz os arquivos que o GitHub precisa para seguir essas regras.
 
+## Mods
+
+| Mod | O que faz |
+| --- | --- |
+| [Painel](mods/painel/) | Lembretes e progresso ao lado do chat, em listas recolhíveis: feitos da sessão, suas pendências, concluídos e novos itens. |
+
 ## Como começar um projeto novo
 
 1. Nesta página, clique em **Use this template** → **Create a new repository**, escolha o nome e crie.

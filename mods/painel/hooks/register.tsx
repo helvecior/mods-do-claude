@@ -100,10 +100,16 @@ const retitular = async ($: Motor, d: Dados) => {
 // ---------- abrir e fechar ----------
 
 const abrir = async ($: Motor) => {
-  await update($, visivel, () => true)
   await $.store.set('painel.visivel', true)
+  // Um painel aberto sem a pessoa pedir só aparece em telas largas; ele fica
+  // esperando sem ser desenhado. Reabre para que o pedido conte como dela.
+  const esperando = (await $.ui.panes()).some(p => p.id === PAINEL && !p.isPlaced)
+  if (esperando) await $.ui.close({ id: PAINEL })
+  const aberto = await $.ui.open({ id: PAINEL, title: titulo(await read($, dados)) })
+  // O botão acima da caixa de mensagem só some se o painel aparece de verdade.
+  await update($, visivel, () => aberto.isPlaced)
 
-  return $.ui.open({ id: PAINEL, title: titulo(await read($, dados)) })
+  return aberto
 }
 
 const fechar = async ($: Motor) => {
@@ -113,7 +119,7 @@ const fechar = async ($: Motor) => {
 }
 
 const alternar = async ($: Motor): Promise<string> => {
-  const estaAberto = (await $.ui.panes()).some(p => p.id === PAINEL)
+  const estaAberto = (await $.ui.panes()).some(p => p.id === PAINEL && p.isPlaced)
   if (estaAberto) {
     await fechar($)
 

@@ -1,4 +1,5 @@
 import { expect, mock, test } from 'claude-code/testing'
+import type { TestBody } from 'claude-code/testing'
 
 const PANE = {
   plugin: 'painel',
@@ -19,7 +20,7 @@ const lista = (disco: Map<string, string>): string =>
   [...disco.entries()].find(([k]) => k.replace(/\\/g, '/').endsWith('/projeto/.claude/painel.json'))?.[1] ?? '{}'
 
 /** Um disco de mentira: o arquivo da lista guardado na memória. */
-const montar = (on: Parameters<Parameters<typeof test>[1]>[1]) => {
+const montar = (on: Parameters<TestBody>[1]) => {
   const disco = new Map<string, string>()
   let relogio = 1
   const abertos = new Set<string>()
@@ -71,7 +72,7 @@ test('/pendencia adiciona um item que aparece no painel, com link', async ($, on
   await $.command.run({
     command: 'pendencia',
     args: 'revisar o PR https://github.com/helvecior/mods-do-claude/pull/7',
-  })
+  } as never)
 
   const salvo = JSON.parse(lista(disco))
   expect(salvo.pendencias[0].texto).toBe('revisar o PR')
@@ -87,7 +88,7 @@ test('/pendencia adiciona um item que aparece no painel, com link', async ($, on
 test('marcar feito move o item para Concluídos', async ($, on) => {
   const { disco } = montar(on)
   await $.session.start({ cwd: '/projeto', surface: 'desktop', isInteractive: true })
-  await $.command.run({ command: 'pendencia', args: 'escrever o README' })
+  await $.command.run({ command: 'pendencia', args: 'escrever o README' } as never)
   const id = JSON.parse(lista(disco)).pendencias[0].id
 
   const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
@@ -100,7 +101,7 @@ test('marcar feito move o item para Concluídos', async ($, on) => {
 test('remover pede um segundo toque', async ($, on) => {
   const { disco } = montar(on)
   await $.session.start({ cwd: '/projeto', surface: 'desktop', isInteractive: true })
-  await $.command.run({ command: 'pendencia', args: 'apagar isto' })
+  await $.command.run({ command: 'pendencia', args: 'apagar isto' } as never)
   const itens = () => JSON.parse(lista(disco)).pendencias
   const id = itens()[0].id
 
@@ -129,8 +130,8 @@ test('/painel fecha e abre o painel', async ($, on) => {
   await $.session.start({ cwd: '/projeto', surface: 'desktop', isInteractive: true })
   await clock.settle()
   expect(abertos.has('painel')).toBe(true)
-  await $.command.run({ command: 'painel', args: '' })
+  await $.command.run({ command: 'painel', args: '' } as never)
   expect(abertos.has('painel')).toBe(false)
-  await $.command.run({ command: 'painel', args: '' })
+  await $.command.run({ command: 'painel', args: '' } as never)
   expect(abertos.has('painel')).toBe(true)
 })

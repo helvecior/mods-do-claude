@@ -29,7 +29,7 @@ As cores vêm do tema em uso no Claude (claro, escuro ou um tema instalado). O d
 - **Botão pequeno acima da caixa de mensagem**: com o painel fechado, aparece a linha **▸ Painel · n pendências**. Um toque abre.
 - **Fechar**: o **X** do próprio painel, o botão **Fechar painel** no fim dele, ou `/painel`. Fechado, o painel some e o chat ocupa toda a largura.
 - O painel volta na próxima sessão como ficou: aberto ou fechado. Aberto sozinho, no início da sessão, ele só aparece se a janela for larga; numa janela estreita fica a linha **▸ Painel** acima da caixa de mensagem, e um toque nela (ou `/painel`) abre o painel em qualquer largura.
-- No app, o painel também pode ser minimizado para a forma pequena (widget), que mostra o número de pendências e as três primeiras.
+- No Claude Desktop o painel abre como **widget**. Arraste o widget para a **coluna da direita** da aba Code (a barra da sessão, onde ficam Ambiente, Projetos, Instruções e Memória): lá ele mostra as quatro listas inteiras. No canto do chat, o widget mostra só o número de pendências e as três primeiras. Quem move o widget é a pessoa: a API de mods não deixa a mod escolher onde ele fica. Expandido, o painel fica à direita do chat.
 
 Atalho de teclado: a API de mods não deixa criar um atalho próprio na aba Code do Claude Desktop. Use `/painel` ou o botão.
 

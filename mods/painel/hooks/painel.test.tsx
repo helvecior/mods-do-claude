@@ -135,3 +135,26 @@ test('/painel fecha e abre o painel', async ($, on) => {
   await $.command.run({ command: 'painel', args: '' } as never)
   expect(abertos.has('painel')).toBe(true)
 })
+
+test('na coluna da direita o widget mostra as listas; no canto, o resumo', async ($, on) => {
+  montar(on)
+  await $.session.start({ cwd: '/projeto', surface: 'desktop', isInteractive: true })
+  await $.command.run({ command: 'pendencia', args: 'ver a barra lateral' } as never)
+
+  const naBarra = await $.ui.mount({
+    ...PANE,
+    surface: 'desktop',
+    props: { ...PANE.props, placement: 'widget', anchoredEdges: [] },
+  })
+  expect(await naBarra.find({ type: 'Text', text: /Suas pendências/ })).toBeDefined()
+  await naBarra.unmount()
+
+  const noCanto = await $.ui.mount({
+    ...PANE,
+    surface: 'desktop',
+    props: { ...PANE.props, placement: 'widget', anchoredEdges: ['bottom', 'right'] },
+  })
+  expect(await noCanto.find({ type: 'Text', text: /Suas pendências/ })).toBeUndefined()
+  expect((await noCanto.find({ type: 'Text', text: /1 pendência/ }))?.text).toBe('1 pendência')
+  await noCanto.unmount()
+})

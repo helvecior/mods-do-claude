@@ -93,7 +93,7 @@ const titulo = (d: Dados): string => {
 
 const retitular = async ($: Motor, d: Dados) => {
   if (await read($, visivel)) {
-    await $.ui.open({ id: PAINEL, title: titulo(d) })
+    await $.ui.open({ id: PAINEL, title: titulo(d), placement: 'widget' })
   }
 }
 
@@ -105,7 +105,13 @@ const abrir = async ($: Motor) => {
   // esperando sem ser desenhado. Reabre para que o pedido conte como dela.
   const esperando = (await $.ui.panes()).some(p => p.id === PAINEL && !p.isPlaced)
   if (esperando) await $.ui.close({ id: PAINEL })
-  const aberto = await $.ui.open({ id: PAINEL, title: titulo(await read($, dados)) })
+  // No app, pede a forma de widget: a pessoa arrasta o widget para a coluna
+  // da direita (a barra da sessão), e lá ele mostra as listas inteiras.
+  const aberto = await $.ui.open({
+    id: PAINEL,
+    title: titulo(await read($, dados)),
+    placement: 'widget',
+  })
   // O botão acima da caixa de mensagem só some se o painel aparece de verdade.
   await update($, visivel, () => aberto.isPlaced)
 
@@ -398,8 +404,11 @@ export const register: Register = on => {
     const idSessao = await read($, sessao)
     const pendentes = abertasDe(d)
 
-    // Forma pequena (widget do app): só o resumo.
-    if (e.props.placement === 'widget') {
+    // Widget no canto do chat: só o resumo. Na coluna da direita (a barra da
+    // sessão, anchoredEdges vazio) ele mostra as listas inteiras.
+    const naBarraDaSessao =
+      e.props.placement === 'widget' && (e.props.anchoredEdges?.length ?? 0) === 0
+    if (e.props.placement === 'widget' && !naBarraDaSessao) {
       return (
         <Box flexDirection="column">
           <Text color="claude" bold>

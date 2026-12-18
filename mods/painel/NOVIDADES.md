@@ -12,3 +12,5 @@ Primeira versão.
 - `/pendencia <texto> [link]` adiciona pendência pelo chat.
 - Lista guardada em `.claude/painel.json`, na pasta de cada projeto.
 - Cores do tema em uso no Claude.
+- No Claude Desktop, abre como widget; arrastado para a coluna da direita da aba Code, mostra as listas inteiras.
+- O botão ▸ Painel continua visível enquanto o painel não aparece, e `/painel` abre em janela estreita.

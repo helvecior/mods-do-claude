@@ -1,0 +1,7 @@
+{
+  "name": "painel",
+  "version": "0.1.0",
+  "description": "Painel de lembretes e progresso ao lado do chat: pendências, feitos da sessão e concluídos, em listas recolhíveis.",
+  "author": { "name": "Helvecio" },
+  "types": "./types/index.d.ts"
+}
